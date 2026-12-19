@@ -91,6 +91,24 @@ After fetching, gitup will _keep_ remote-tracking branches that no longer exist
 upstream. Pass `--prune` (or `-p`) to delete them, or set `fetch.prune` or
 `remote.<name>.prune` in your git config to do this by default.
 
+To update repositories concurrently, pass `-j` / `--jobs <n>` with a positive
+integer, e.g. `gitup -j 4`. The default is `-j 1`, which keeps the original
+serial behavior, including inline fetch-progress output. With a value greater
+than 1, repositories from all given paths and bookmarks run in a bounded
+thread pool (gitup is mostly waiting on `git` subprocesses). Each repository's
+output is buffered and printed as one uninterrupted block, in a deterministic
+order (paths/bookmarks in the order given, repositories sorted within each
+path), and the inline progress monitor is disabled in this mode. An error in
+one repository is reported in its block and does not stop the others. In
+parallel mode each repository is updated at most once, even if it is listed
+twice directly or reached through overlapping paths; serial mode keeps the
+original behavior of running each occurrence.
+
+Note that the exit status is unchanged: gitup exits `0` even when a fetch
+fails, as it always has. Anything driving gitup as a service (for example a
+systemd oneshot unit) therefore cannot detect a failed fetch from the exit
+code alone and would need to inspect the output.
+
 For a full list of all command arguments and abbreviations:
 
     gitup --help
