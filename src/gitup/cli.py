@@ -21,6 +21,21 @@ from gitup.config import (
 from gitup.update import update_bookmarks, update_directories, run_command
 
 
+def _positive_int(value):
+    """argparse type for --jobs: an integer >= 1."""
+    try:
+        ivalue = int(value)
+    except (TypeError, ValueError):
+        raise argparse.ArgumentTypeError(
+            "jobs must be a positive integer (>= 1), got {0!r}".format(value)
+        )
+    if ivalue < 1:
+        raise argparse.ArgumentTypeError(
+            "jobs must be a positive integer (>= 1), got {0}".format(ivalue)
+        )
+    return ivalue
+
+
 def _build_parser():
     """Build and return the argument parser."""
     parser = argparse.ArgumentParser(
@@ -80,6 +95,17 @@ def _build_parser():
         action="store_true",
         help="""after fetching, delete
         remote-tracking branches that no longer exist on their remote""",
+    )
+    group_u.add_argument(
+        "-j",
+        "--jobs",
+        dest="jobs",
+        metavar="n",
+        type=_positive_int,
+        default=1,
+        help="""number of repositories to update in parallel
+        (default: 1, i.e. serial; values > 1 run repos concurrently with
+        buffered, non-interleaved output)""",
     )
 
     group_b.add_argument(
