@@ -62,6 +62,14 @@ def _build_parser():
         (default: 3; use 0 for no recursion, or -1 for unlimited)""",
     )
     group_u.add_argument(
+        "-x",
+        "--exclude",
+        action="append",
+        default=[],
+        metavar="name",
+        help="skip this directory name during recursive searches (repeatable)",
+    )
+    group_u.add_argument(
         "-c",
         "--current-only",
         action="store_true",

@@ -79,6 +79,10 @@ must be repos by themselves. `--depth 1` will descend one level (this is the
 old behavior from pre-0.5 gitup). `--depth -1` will recurse indefinitely,
 which is not recommended. The default is `--depth 3`.
 
+Use `-x` or `--exclude` to skip subdirectories by exact name at any depth.
+For example, `gitup -x vendor -x node_modules ./src` skips both directory
+names while searching `./src`. Explicitly named repositories are still updated.
+
 By default, gitup will fetch all remotes in a repository. Pass `--current-only`
 (or `-c`) to make it fetch only the remote tracked by the current branch.
 
