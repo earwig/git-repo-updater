@@ -250,7 +250,11 @@ def _dispatch(base_path, callback, args):
             except exc.InvalidGitRepositoryError:
                 if not os.path.isdir(path):
                     continue
-                children = [os.path.join(path, it) for it in os.listdir(path)]
+                children = [
+                    os.path.join(path, name)
+                    for name in os.listdir(path)
+                    if name not in args.exclude
+                ]
                 valid += _collect(children, max_depth - 1)
             except exc.NoSuchPathError:
                 continue
