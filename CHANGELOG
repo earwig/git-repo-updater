@@ -1,3 +1,9 @@
+Unreleased:
+
+- Add a `-j` / `--jobs` option to update repositories in parallel with a
+  bounded thread pool. The default of 1 preserves serial behavior; higher
+  values buffer each repository's output and print it without interleaving.
+
 v0.5.2 (released June 9, 2025):
 
 - Support Python 3.13+.
