@@ -93,7 +93,7 @@ def _fetch_remotes(remotes, prune):
             elif not msg.endswith("."):
                 msg += "."
             print(":", RED + "error:", msg)
-            return
+            continue
         except AssertionError:  # Seems to be the result of a bug in GitPython
             # This happens when git initiates an auto-gc during fetch:
             print(
@@ -102,7 +102,7 @@ def _fetch_remotes(remotes, prune):
                 "something went wrong in GitPython,",
                 "but the fetch might have been successful.",
             )
-            return
+            continue
         rlist = []
         for attr, singular, plural in info:
             names = [
